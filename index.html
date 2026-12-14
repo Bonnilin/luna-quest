@@ -1,0 +1,142 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>月影魔法學院 · 日文闖關</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090e20;color:#fff2d5;font:16px/1.65 system-ui}header,main{width:min(1120px,92%);margin:auto}header,nav{display:flex;align-items:center;gap:18px}header{height:76px;justify-content:space-between}b,h1,h2{font-family:Georgia,"Noto Serif TC",serif;letter-spacing:2px}button{cursor:pointer;color:inherit;font:inherit;background:none;border:none}button:hover{filter:brightness(1.25);color:#ffd389}button:disabled{cursor:default}small,nav,label{color:#e8bf7c;letter-spacing:2px;font-size:13px}article{position:relative;isolation:isolate;border:1px solid #95784e;border-radius:16px;overflow:hidden;padding:6% 5%;background:#121834}canvas,article:before{position:absolute;inset:0;width:100%;height:100%;z-index:-2;image-rendering:pixelated}article:before{content:'';background:linear-gradient(90deg,#080e24f5, #0e143594 39%,transparent 66%);z-index:-1}h1{font-size:clamp(36px,5vw,68px);margin:12px 0;line-height:1.3}p{color:#c2c8e0}strong{color:#ffd38a}.gold{background:linear-gradient(#ffe2a3,#e2a952);border:3px double #705023;color:#23192a!important;padding:11px 32px;font-weight:bold;border-radius:8px;margin-top:14px}section{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}section button,.opt{border:1px solid #384366;background:linear-gradient(135deg,#202947,#11172e);padding:18px;border-radius:12px;text-align:left}section button:first-child,.opt:hover{border-color:#dbb273}section b{display:block;font-size:19px;margin:8px 0}i{display:block;font:30px Georgia;color:#ffdc98}footer{margin:28px 0;color:#a1accf;font-size:14px}dialog{color:inherit;background:#111832;border:1px solid #ba945d;border-radius:16px;width:min(560px,94%);padding:28px}dialog::backdrop{background:#040717cb;backdrop-filter:blur(5px)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.opt{text-align:center;font-size:19px}.yes{background:#20634f}.no{background:#793546}progress{width:100%;accent-color:#efbd70;height:9px}summary{cursor:pointer;padding:12px 0}hr{border:1px solid #29314e}
+@media(max-width:760px){section{grid-template-columns:1fr 1fr}header,nav{gap:6px;font-size:13px}header b{letter-spacing:0}article{padding:188px 20px 24px}canvas{height:290px;width:620px;left:auto;right:-90px}article:before{background:linear-gradient(transparent 25%,#10162f 62%)}h1{margin:4px 0}section button{padding:13px}dialog{padding:20px}.opt{padding:14px 4px}}
+
+article:before{display:none}article{padding:0}#sky{position:relative;z-index:0;display:block;width:100%;height:auto;cursor:pointer}#title{position:absolute;top:10%;left:5%;text-shadow:2px 3px #15122f;pointer-events:none}h1{font-size:clamp(21px,4.4vw,56px)}#controls{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}#controls button{border:1px solid #494267;background:#1c1b38;border-radius:9px;padding:10px 16px}#controls .gold{background:#ffd685;margin:0}#controls button.sel{border:2px solid #ffd576;background:#463254;color:#ffde95}#controls button:disabled{opacity:.5}.hero canvas{position:static;display:block;z-index:0;width:64px;height:70px}main{text-align:center}#hint{color:#ffda92}#title{text-align:left}footer{margin:16px auto}dialog button{margin:4px 0}
+@media(max-width:650px){#controls button{padding:7px;font-size:14px}.hero canvas{width:53px;height:58px}#controls{gap:6px}#controls .gold{width:100%;padding:12px}#title small{font-size:9px;letter-spacing:0}#title{top:6%}#hint{font-size:14px}}
+</style></head><body><header><b>☽ 月影魔法學院</b><nav><button onclick="book()">錯題本 <span id=count></span></button><span id=stars></span></nav></header>
+<main><article><canvas id=sky tabindex=0 width=640 height=300></canvas><div id=title><small>✦ LUNA QUEST</small><h1>魔法石的試煉</h1></div></article><p id=hint></p><div id=controls></div><footer>每關答對 4 題開啟下一扇門。五關都拿過 5 分，就能開啟白金寶庫，取得神秘魔法石。</footer></main>
+<dialog id=d><button style="float:right;font-size:22px" onclick="d.close()" aria-label="關閉">×</button><div id=panel></div></dialog><script>let c=sky.getContext('2d'),seed=54,R=()=> (seed=seed*16807%2147483647)/2147483647
+function rect(x,y,w,h,k){c.fillStyle=k;c.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+let g=c.createLinearGradient(0,0,0,300)
+;['#090e2d','#253977','#8661a1','#ffac89','#242653','#0a1026'].forEach((v,i)=>g.addColorStop(i/5,v))
+rect(0,0,640,300,g)
+for(let i=0;i<470;i++){let x=R()*640,y=R()*155;rect(x,y,1,1,'#ffffdd');if(i%20==0){rect(x-1,y,3,1,'#ffd897');rect(x,y-2,1,5,'#fff2cc')}}
+c.shadowColor='#ffdda9';c.shadowBlur=31;c.fillStyle='#ffefc3';c.beginPath();c.arc(505,87,43,0,7);c.fill();c.shadowBlur=0
+for(let i=0;i<40;i++){let x=R()*640,y=90+R()*90;for(let j=0;j<13;j++)rect(x+R()*60,y+R()*7,10+R()*35,2,'#ffbbcf23')}
+for(let j=0;j<3;j++)for(let x=0;x<640;x++){let y=158+j*22+Math.sin(x/42+j)*15+Math.sin(x/13)*7+R()*4;rect(x,y,1,225-y,['#585184','#36396b','#22274e'][j])}
+for(let i=0;i<850;i++)rect(R()*640,225+R()*72,R()*14,1,'#988ada40')
+for(let i=0;i<170;i++)rect(503+(R()-.5)*68,225+R()*72,R()*10,1,'#ffc48688')
+for(let x=325;x<572;x++)rect(x,171+Math.abs(x-447)*.51+R()*6,1,Math.max(0,58-Math.abs(x-447)*.51),'#131630')
+function tower(x,y,w,h){
+rect(x-w,y,w*2,205-y,'#191934');rect(x,y,w,204-y,'#413058');rect(x+w-2,y,2,200-y,'#966080')
+for(let i=0;i<h;i++){let a=Math.floor((w+4)*(i/h)**1.45);rect(x-a,y-h+i,2*a+1,1,'#10142f');rect(x+a-1,y-h+i,2,1,'#a16b91')}
+rect(x,y-h-10,1,13,'#191632');rect(x+1,y-h-9,9,3,'#bd5968')
+for(let z=y+5;z<199;z+=13){rect(x-w-1,z-5,2*w+2,2,'#100f26');for(let t=x-w+3;t<x+w-2;t+=6){let lit=R()>.45;c.shadowBlur=lit?5:0;rect(t,z,2,6,lit?'#ffbc62':'#12112d');c.shadowBlur=0}}
+}
+;[[382,143,10,43],[414,116,12,51],[472,110,11,47],[444,89,17,62],[500,147,11,54],[435,147,30,33],[406,153,10,42],[466,142,10,42],[526,172,8,39],[365,177,7,32],[442,177,13,29]].forEach(a=>tower(...a))
+for(let i=0;i<160;i++){let x=R()*640,y=286-100*Math.pow(Math.abs(x-320)/320,5)+R()*26,h=R()*80;for(let j=0;j<h;j++){let w=j*.19*R();rect(x-w,y-h+j,w*2+1,2,'#090e22')}rect(x-6,y,14,100,'#090e22')}
+for(let i=0;i<90;i++)rect(R()*640,200+R()*100,1,1,'#ffc776')
+
+let names=['助詞之門','動詞教室','時態書庫','數字星塔','時鐘密室'],icons=['⚿','✧','❖','☾','◷'],topics=['地點與方向','日常動作','肯定與否定','數字與金額','時間與星期']
+let banks=[[
+'学校（  ）行きます。|へ|へ、で、を、と|去學校。へ 表示移動方向，讀作 え。這裡也可以用 に。',
+'学校（  ）勉強します。|で|へ、で、を、の|在學校讀書。で 標示動作發生的場所。',
+'パン（  ）食べます。|を|で、に、を、へ|吃麵包。用 を 標示吃的對象。',
+'電車（  ）行きます。|で|で、へ、が、の|搭電車去。交通工具用 で。',
+'私（  ）本です。|の|の、へ、に、を|我的書。の 連接擁有者與物品。',
+'机の上（  ）本があります。|に|に、で、へ、を|桌上有書。表示存在位置用 に。',
+'友達（  ）一緒に帰ります。|と|に、と、で、へ|跟朋友一起回家。と 表示同行者。',
+'７時（  ）起きます。|に|で、を、に、へ|七點起床。明確的時間點用 に。',
+'私も学生です。も 的意思？|也|也、只、從、到|も 表示與前面的人或事物相同。',
+'９時から５時（  ）働きます。|まで|まで、から、へ、を|從九點工作到五點。から 表示起點，まで 表示終點。'
+].map(s=>{let [q,a,o,e]=s.split('|');return [q,a,o.split('、'),e]}),[],[],[],[]]
+let mix=a=>[...a].sort(()=>Math.random()-.5)
+function add(i,q,a,p,e){banks[i].push([q,a,[a,...mix([...new Set(p)].filter(x=>x!=a)).slice(0,3)],e])}
+let verbs='吃 食べ たべ パンを;喝 飲み のみ 水を;看 見 み 映画を;讀 読み よみ 本を;寫 書き かき 名前を;聽 聞き きき 音楽を;買 買い かい 切符を;去 行き いき 学校へ;回家 帰り かえり 家に;起床 起き おき 朝六時に;睡覺 寝 ね 夜十時に;工作 働き はたらき 店で;學習 勉強し べんきょうし 日本語を;來 來 き ここに'.replace('來 來','來 来').split(';').map(x=>x.split(' '))
+verbs.forEach(([m,v,k,obj],j)=>{add(1,m+' 的日文是？',v+'ます',verbs.map(a=>a[1]+'ます'),obj+v+'ます。　'+v+'ます（'+k+'ます）＝'+m)
+let forms=['ます','ません','ました','ませんでした']
+forms.forEach((f,t)=>add(2,v+'ます（'+m+'）｜'+['非過去肯定','非過去否定','過去肯定','過去否定'][t],v+f,forms.map(x=>v+x),'把「ます」前面的部分保留，接上「'+f+'」。'))})
+let digits=' いち に さん よん ご ろく なな はち きゅう'.split(' ')
+function read(n){if(!n)return '';if(n<10)return digits[n];let u=n>=10000?10000:n>=1000?1000:n>=100?100:10,a=Math.floor(n/u);return (({300:'さんびゃく',600:'ろっぴゃく',800:'はっぴゃく',3000:'さんぜん',8000:'はっせん'})[a*u]||((a==1&&u<10000?'':read(a))+({10:'じゅう',100:'ひゃく',1000:'せん',10000:'まん'})[u]))+read(n%u)}
+let nums=[...Array.from({length:20},(_,i)=>i+1),24,39,45,58,76,90,100,300,600,800,1200,3500,8000,10000,12500]
+nums.forEach(n=>{let yen=n>=100?'円':'';add(3,n+yen+' 怎麼讀？',read(n)+(yen?'えん':''),nums.filter(x=>(x>=100)==!!yen).map(x=>read(x)+(yen?'えん':'')),n+yen+' 讀作 '+read(n)+(yen?'えん':'')+'。'+(yen?'注意百、千的音變，円 讀作 えん。':'十讀作 じゅう，二十是 にじゅう。'))})
+function series(items,answers,note){let a=answers.split(' ');items.forEach((x,i)=>add(4,x+' 怎麼讀？',a[i],a,x+'＝'+a[i]+'。'+note))}
+series([...'月火水木金土日'].map(x=>x+'曜日'),'げつようび かようび すいようび もくようび きんようび どようび にちようび','曜日 讀作 ようび。')
+series(Array.from({length:12},(_,i)=>i+1+'時'),'いちじ にじ さんじ よじ ごじ ろくじ しちじ はちじ くじ じゅうじ じゅういちじ じゅうにじ','特別記住四時、七時、九時的讀音。')
+series([1,2,3,4,5,6,7,8,9,10].map(x=>x+'分'),'いっぷん にふん さんぷん よんぷん ごふん ろっぷん ななふん はっぷん きゅうふん じゅっぷん','分 會依前面的數字讀成 ふん 或 ぷん。')
+let {best,wrong}=(()=>{try{return JSON.parse(localStorage.luna||'null')||{best:[0,0,0,0,0],wrong:[]}}catch{return {best:[0,0,0,0,0],wrong:[]}}})(),all=banks.flat(),deck,pos,score,level
+function home(){try{localStorage.luna=JSON.stringify({best,wrong})}catch{}menu()}
+function show(html){panel.innerHTML=html;if(!d.open)d.showModal();d.scrollTop=0}
+function book(){show('<h2>錯題本</h2>'+(wrong.length?'<button class=gold onclick="play(-1)">重練錯題 →</button>'+wrong.map(id=>'<details><summary>'+all[id][0]+'</summary><strong>'+all[id][1]+'</strong><p>'+all[id][3]+'</p></details>').join(''):'<p>目前沒有錯題。答錯的題目會自動收錄，答對後移除。</p>'))}
+function play(i){level=i;deck=mix(i<0?wrong.map(id=>all[id]):banks[i]).slice(0,i<0?wrong.length:5);pos=score=0;ask()}
+function ask(){let [q,a,o,e]=deck[pos],id=all.indexOf(deck[pos]);show('<small>'+(names[level]||'錯題重練')+'　'+(pos+1)+' / '+deck.length+'</small><progress value="'+pos+'" max="'+deck.length+'"></progress><h2>'+q+'</h2><div class=grid>'+mix(o).map(x=>'<button class=opt>'+x+'</button>').join('')+'</div><div id=feedback></div>')
+let buttons=panel.querySelectorAll('.opt');buttons.forEach(b=>b.onclick=()=>{let ok=b.textContent==a;buttons.forEach(t=>{t.disabled=true;if(t.textContent==a)t.classList.add('yes')})
+if(ok){score++;wrong=wrong.filter(x=>x!=id)}else{b.classList.add('no');if(!wrong.includes(id))wrong.push(id)}
+home();feedback.innerHTML='<p><strong>'+(ok?'✦ 答對了！':'正解是 '+a)+'</strong><br>'+e+'</p><button class=gold onclick="advance()">'+(pos+1==deck.length?'查看成績':'下一題 →')+'</button>';feedback.lastChild.focus()})}
+function advance(){if(++pos<deck.length)return ask()
+if(level>=0)best[level]=Math.max(best[level],score);home()
+show('<small>★ '+score+' / '+deck.length+'</small><h2>'+(level<0?'複習完成':score>=4?'試煉通過！':'再試一次吧')+'</h2><p>答對 '+score+' 題，錯題本還有 '+wrong.length+' 題。</p>'+(level>=0&&total()==25?'<button class=gold onclick="d.close();go(5)">開啟白金寶庫 ◆</button>':level>=0&&score>=4&&level<4?'<button class=gold onclick="d.close();go(level+1)">下一關 →</button>':'')+(level>=0?'<button onclick="play(level)">再玩一次</button>':'')+'<button onclick="book()">錯題本</button><button onclick="d.close()">返回</button>')}
+
+const $=id=>document.getElementById(id), bg=document.createElement('canvas')
+bg.width=640;bg.height=300;bg.getContext('2d').drawImage(sky,0,0)
+let heroes=['星焰','霜月','森羽','暮紫'],robes=['#d74954','#438cd8','#329e86','#9354d8'],hair=['#542944','#eee5ff','#ffb354','#302149']
+let pick=0,scene=0,x=75,target=75,goal=-1,clock=0,last=0,claimed=false,dir=1
+try{pick=+localStorage.wizard||0;claimed=localStorage.stone=='1'}catch{}
+let total=()=>best.reduce((a,b)=>a+b,0),openDoor=i=>i==5?total()==25:best.slice(0,i).every(v=>v>=4)
+function wizard(ctx,h,X,Y,s,walk=false){
+ctx.save();ctx.translate(X,Y);ctx.scale(s,s)
+let step=walk?Math.round(Math.sin(clock*15)*2):0
+let box=(a,b,w,z,k)=>{ctx.fillStyle=k;ctx.fillRect(a,b,w,z)}
+box(-5+step,-3,4,3,'#43273b');box(1-step,-3,4,3,'#43273b')
+ctx.translate(0,Math.round(Math.sin(clock*3+h)*.65))
+let ink='#140f27',gold='#ffdb73',skin='#ffd3ad',r=robes[h]
+box(-6,-12,12,10,ink);box(-5,-12,10,9,r);box(-7,-6,14,3,r);box(-6,-4,12,1,gold);box(-1,-10,2,6,ink)
+box(-7,-20,14,10,ink);box(-6,-19,12,8,hair[h]);box(-4,-17,9,6,skin)
+box(-4,-17,3,2,hair[h]);box(2,-18,2,2,hair[h])
+for(let j of [-2,3])box(j,-15,1,2,ink)
+box(-5,-11,10,2,gold);box(-8,-19,17,2,ink);box(-7,-20,14,2,r)
+if(h==0||h==3){for(let j=0;j<9;j++)box(-5+Math.floor(j*.8),-21-j,11-j,1,r);box(-5,-21,11,1,gold);box(2,-29,3,2,gold)}
+else if(h==1){box(-4,-23,8,4,hair[h]);box(-6,-25,2,6,gold);box(4,-25,2,6,gold);box(-2,-21,4,2,'#90ffff')}
+else{box(-5,-23,10,4,r);box(3,-26,2,6,'#b9ff97');box(5,-27,2,4,'#b9ff97')}
+box(8,-16,1,12,'#bd723e');box(6,-9,3,2,skin);box(7,-18,3,3,gold);box(8,-19,1,5,'#fffbc5');ctx.restore()}
+function choose(h){pick=h;try{localStorage.wizard=h}catch{};menu()}
+function menu(){
+$('title').hidden=scene!=0
+$('hint').textContent=scene==0?'選一位魔法師，踏上日文試煉之旅。':scene==1?'正在穿越月光石橋…':scene==3?'白金達成！神秘魔法石已收入收藏。':'點選大門移動並答題，或用 ← → 移動、Enter 進門。'
+$('controls').innerHTML=scene==0?heroes.map((n,i)=>'<button class="hero '+(i==pick?'sel':'')+'" onclick="choose('+i+')"><canvas width=64 height=70></canvas>'+n+'</button>').join('')+'<button class=gold onclick="enter()">進入城堡 ▶</button>':scene==1?'':scene==3?'<button class=gold onclick="hall()">返回城堡</button>':'<button onclick="resetScene()">換角色</button>'+[...names,'魔法石'].map((n,i)=>'<button onclick="go('+i+')" '+(openDoor(i)?'':'disabled')+'>'+n+'<br><small>'+(i==5?(claimed?'已收藏':'白金'):best[i]+'/5')+'</small></button>').join('')
+stars.textContent='★ '+total()+'/25'+(claimed?'　◆':'');count.textContent=wrong.length
+}
+function resetScene(){scene=0;x=target=75;goal=-1;menu()}
+function enter(){scene=1;x=75;target=442;goal=-1;menu()}
+function hall(){scene=2;x=target=70;goal=-1;menu()}
+function go(i){if(scene!=2||!openDoor(i)||d.open)return;target=70+i*100;goal=i}
+function nearest(){return Math.max(0,Math.min(5,Math.round((x-70)/100)))}
+sky.onclick=e=>{if(scene==2)go(Math.max(0,Math.min(5,Math.round(((e.clientX-sky.getBoundingClientRect().left)*640/sky.clientWidth-70)/100))))}
+onkeydown=e=>{if(d.open||scene!=2)return
+if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();goal=-1;target=Math.max(70,Math.min(570,target+(e.key=='ArrowLeft'?-100:100)));sky.focus()}
+if(e.key=='Enter'&&document.activeElement.tagName!='BUTTON'){e.preventDefault();go(Math.round((target-70)/100))}}
+function gem(a,b,s){c.save();c.translate(a,b);c.scale(s,s);c.shadowColor='#5cfbff';c.shadowBlur=12
+for(let i=-9;i<=9;i++){let w=9-Math.abs(i);rect(-w,i,2*w+1,1,i<0?'#84fff2':'#5682f4');rect(-w,i,w*.7+1,1,'#bcffff');rect(w*.55,i,w*.45+1,1,'#9762ee')}rect(-2,-6,2,6,'white');c.restore()}
+function draw(ms){
+let dt=Math.min(.05,(ms-last)/1000);last=ms;clock=ms/1000
+if(!d.open&&x!=target){x+=Math.sign(target-x)*Math.min(Math.abs(target-x),dt*190);if(Math.abs(x-target)<.1)x=target}
+if(x==target&&!d.open){if(scene==1)hall();else if(goal>=0){let i=goal;goal=-1;if(i<5)play(i);else{scene=3;claimed=true;try{localStorage.stone=1}catch{}menu()}}}
+c.drawImage(bg,0,0)
+if(scene<2){
+rect(0,252,640,48,'#19162e');rect(0,252,640,3,'#bf8f85')
+for(let j=0;j<640;j+=36){rect(j,257,34,10,'#514262');rect(j-17,269,34,12,'#393251')}
+rect(421,202,42,50,'#332847');rect(426,206,32,46,'#17162f');rect(432,212,20,40,'#ffbb57');rect(435,208,14,44,'#fff4aa')
+wizard(c,pick,Math.round(x),252,2,x!=target)
+document.querySelectorAll('.hero canvas').forEach((v,i)=>{let ctx=v.getContext('2d');ctx.clearRect(0,0,64,70);wizard(ctx,i,32,65,2)})
+}else{
+rect(0,0,640,300,'#120f27')
+for(let j=0;j<15;j++)for(let i=-1;i<17;i++)rect(i*40+j%2*20,j*16,38,14,(i+j)%3?'#2d2a4e':'#343058')
+rect(0,220,640,80,'#161630');for(let j=0;j<4;j++)for(let i=-1;i<14;i++)rect(i*50+j%2*25,223+j*20,48,18,'#353252')
+rect(0,244,640,32,'#852e53');for(let y of [246,272])rect(0,y,640,2,'#f5b963')
+for(let i=0;i<6;i++){let a=70+i*100,k=openDoor(i)?(i==5?'#83faff':'#ffca78'):'#635a80'
+for(let j=0;j<34;j++){let w=Math.min(36,j+7);rect(a-w,85+j,w*2,136-j,k);rect(a-w+4,89+j,w*2-8,132-j,'#17142c')}
+for(let j=-3;j<=3;j++)rect(a+j*8-3,125+Math.abs(j)*4,7,95-Math.abs(j)*4,openDoor(i)?'#734059':'#393353')
+rect(a-28,149,56,4,'#251936');rect(a-28,195,56,4,'#251936');rect(a+10,170,5,5,k)
+c.fillStyle=k;c.textAlign='center';c.font='bold 16px monospace';c.fillText(i==5?'◆':(best[i]==5?'★ ':'')+'0'+(i+1),a,52)
+if(!openDoor(i)){rect(a-6,160,12,12,k);rect(a-10,168,20,14,'#aca2bb');rect(a-1,172,3,6,'#271c3d')}
+else if(i==5)gem(a,165,1.6)
+c.shadowColor='#ff9434';c.shadowBlur=12;rect(a-49,140,5,10,'#ff873b');rect(a-48,136+Math.sin(clock*9+i)*3,3,12,'#fff599');c.shadowBlur=0}
+wizard(c,pick,Math.round(x),263,2,x!=target)
+if(scene==3){rect(0,0,640,300,'#0e0925ee');gem(320,112+Math.sin(clock*3)*6,5);c.fillStyle='#fff0ae';c.font='bold 22px serif';c.fillText('✦　神秘魔法石　✦',320,202);c.font='16px monospace';c.fillText('PLATINUM   25 / 25',320,235)}
+}
+for(let i=0;i<85;i++){let a=(i*153+clock*7)%640,b=300-(i*73+clock*(7+i%12))%300;c.globalAlpha=.55+.44*Math.sin(clock*2+i);rect(a,b,i%5?1:3,1,'#ffe899');if(i%5==0)rect(a+1,b-1,1,3,'#fff8c4')}c.globalAlpha=1
+requestAnimationFrame(draw)}
+menu();requestAnimationFrame(draw)
+</script></body></html>
